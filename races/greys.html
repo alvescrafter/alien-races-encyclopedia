@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Greys (Zeta Reticulans) — Alien Races Encyclopedia</title>
+  <meta name="description" content="Short, hairless humanoids with bulbous heads and enormous black almond eyes. The iconic abductor.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👽</text></svg>">
+</head>
+<body class="category-ufo">
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo"><span class="nav-logo-icon">👽</span><span>Alien Races</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html"><span class="nav-icon">🏠</span> Home</a></li>
+        <li><a href="../ufos-close-encounters.html"><span class="nav-icon">🛸</span> UFOs</a></li>
+        <li><a href="../science-fiction.html"><span class="nav-icon">🚀</span> Sci-Fi</a></li>
+        <li><a href="../ancient-astronaut.html"><span class="nav-icon">🏛️</span> Ancient</a></li>
+        <li><a href="../compare.html"><span class="nav-icon">⚖️</span> Compare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="search-toggle" onclick="SearchManager.open()" title="Search (Ctrl+K)">🔍</button>
+        <button class="btn-random" onclick="goToRandomRace()">🎲 <span>Random</span></button>
+        <button class="theme-toggle" id="theme-toggle" onclick="ThemeManager.toggle()" title="Toggle theme">☀️</button>
+        <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-container">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search alien races..." autocomplete="off">
+        <button class="search-close" onclick="SearchManager.close()">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hint" id="search-hint"></div>
+    </div>
+  </div>
+
+  <main class="main">
+    <div class="race-detail">
+      <a href="../ufos-close-encounters.html" class="race-detail-back">← Back to UFOs & Exopolitics</a>
+
+      <div class="race-detail-hero" id="race-hero">
+        <a href="../ufos-close-encounters.html" class="race-detail-category-badge" id="race-category-badge"></a>
+        <h1 class="race-detail-name" id="race-name"></h1>
+        <p class="race-detail-short-desc" id="race-short-desc"></p>
+        <div class="race-detail-image-placeholder" id="race-image-placeholder"></div>
+      </div>
+
+      <div class="race-detail-body">
+        <div class="race-detail-content">
+          <div class="race-detail-section">
+            <h2 class="race-detail-section-title"><span class="accent-dot"></span> Overview</h2>
+            <p id="race-full-description"></p>
+          </div>
+
+          <div class="race-detail-section">
+            <h2 class="race-detail-section-title"><span class="accent-dot"></span> Place of Origin</h2>
+            <p id="race-origin-detail"></p>
+          </div>
+
+          <div class="race-detail-section">
+            <h2 class="race-detail-section-title"><span class="accent-dot"></span> Biology & Physiology</h2>
+            <p id="race-biology-detail"></p>
+          </div>
+
+          <div class="race-detail-section">
+            <h2 class="race-detail-section-title"><span class="accent-dot"></span> Purpose on Earth</h2>
+            <p id="race-purpose-detail"></p>
+          </div>
+        </div>
+
+        <div class="race-detail-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Quick Facts</div>
+            <ul class="sidebar-info-list">
+              <li><span class="info-label">Origin</span><span class="info-value" id="race-origin"></span></li>
+              <li><span class="info-label">Category</span><span class="info-value" id="race-category-label"></span></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Tags</div>
+            <div class="sidebar-tags" id="race-tags"></div>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Actions</div>
+            <button class="btn-learn-more" id="race-compare-btn" style="width:100%;text-align:center;margin-bottom:0.5rem;">⚖️ Add to Compare</button>
+            <button class="btn-random" onclick="goToRandomRace()" style="width:100%;text-align:center;">🎲 Random Race</button>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Navigate</div>
+            <div class="sidebar-nav">
+              <a href="reptilians.html" id="race-prev"></a>
+              <a href="pleiadians.html" id="race-next"></a>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Related Races</div>
+            <div id="race-related"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-note">Ufological entries represent claims, not verified facts.</p>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../ufos-close-encounters.html">UFOs & Exopolitics</a>
+        <a href="../science-fiction.html">Sci-Fi & Pop Culture</a>
+        <a href="../ancient-astronaut.html">Ancient & Mythological</a>
+        <a href="../compare.html">Compare</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      RaceDetailPage.init('greys');
+      const cat = getCategoryById('ufo');
+      document.getElementById('race-category-label').textContent = cat.icon + ' ' + cat.shortName;
+      document.getElementById('race-origin-detail').textContent = getRaceById('greys').origin;
+      document.getElementById('race-biology-detail').textContent = getRaceById('greys').biology;
+      document.getElementById('race-purpose-detail').textContent = getRaceById('greys').purpose;
+    });
+  </script>
+</body>
+</html>

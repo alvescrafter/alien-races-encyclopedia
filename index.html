@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alien Races Encyclopedia — A Comprehensive Guide to Extraterrestrial Beings</title>
+  <meta name="description" content="Explore the most comprehensive encyclopedia of alien beings from ufology, science fiction, and ancient mythology.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👽</text></svg>">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-icon">👽</span>
+        <span>Alien Races</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active"><span class="nav-icon">🏠</span> Home</a></li>
+        <li><a href="ufos-close-encounters.html"><span class="nav-icon">🛸</span> UFOs</a></li>
+        <li><a href="science-fiction.html"><span class="nav-icon">🚀</span> Sci-Fi</a></li>
+        <li><a href="ancient-astronaut.html"><span class="nav-icon">🏛️</span> Ancient</a></li>
+        <li><a href="compare.html"><span class="nav-icon">⚖️</span> Compare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="search-toggle" onclick="SearchManager.open()" title="Search (Ctrl+K)">🔍</button>
+        <button class="btn-random" onclick="goToRandomRace()">🎲 <span>Random</span></button>
+        <button class="theme-toggle" id="theme-toggle" onclick="ThemeManager.toggle()" title="Toggle theme">☀️</button>
+        <button class="nav-mobile-toggle" id="nav-mobile-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="search-overlay">
+    <div class="search-container">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search alien races..." autocomplete="off">
+        <button class="search-close" onclick="SearchManager.close()">✕</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+      <div class="search-hint" id="search-hint"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">Comprehensive Guide to Alien Beings</h1>
+      <p class="hero-subtitle">
+        Explore the most significant extraterrestrial beings reported in ufology, ancient traditions, and worldwide science fiction — from the iconic Greys to the legendary Anunnaki.
+      </p>
+      <div class="hero-search" onclick="SearchManager.open()" style="cursor:pointer;">
+        <span>🔍</span>
+        <input type="text" placeholder="Search all 35+ alien races..." readonly style="cursor:pointer;">
+        <button>Search</button>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-hero btn-hero-primary" onclick="goToRandomRace()">🎲 Random Race</button>
+        <a href="compare.html" class="btn-hero btn-hero-secondary">⚖️ Compare Races</a>
+      </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section class="category-cards">
+      <a href="ufos-close-encounters.html" class="category-card category-card-ufo">
+        <div class="category-card-icon">🛸</div>
+        <div class="category-card-title">UFOs, Close Encounters & Exopolitics</div>
+        <div class="category-card-desc">Alleged non-human entities reported in abduction literature, whistleblower testimony, and folklore.</div>
+        <div class="category-card-count">21 races documented</div>
+      </a>
+
+      <a href="science-fiction.html" class="category-card category-card-scifi">
+        <div class="category-card-icon">🚀</div>
+        <div class="category-card-title">Science Fiction & Popular Culture</div>
+        <div class="category-card-desc">Fictional species that have become global cultural touchstones.</div>
+        <div class="category-card-count">16 races documented</div>
+      </a>
+
+      <a href="ancient-astronaut.html" class="category-card category-card-ancient">
+        <div class="category-card-icon">🏛️</div>
+        <div class="category-card-title">Ancient Astronaut & Mythological Entities</div>
+        <div class="category-card-desc">Beings from religious, occult, and ancient astronaut texts often equated with modern alien encounters.</div>
+        <div class="category-card-count">2 races documented</div>
+      </a>
+    </section>
+
+    <!-- Stats -->
+    <section style="text-align:center; padding: 3rem 0 1rem;">
+      <div style="display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:2.5rem; font-weight:800; background:linear-gradient(135deg,#6c3ce0,#00ff88); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">35+</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Alien Races</div>
+        </div>
+        <div>
+          <div style="font-size:2.5rem; font-weight:800; background:linear-gradient(135deg,#e74c3c,#ff6b35); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">3</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Categories</div>
+        </div>
+        <div>
+          <div style="font-size:2.5rem; font-weight:800; background:linear-gradient(135deg,#d4a017,#8b5cf6); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">13</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);">Detailed Profiles</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-note">
+        Ufological entries represent claims from abduction literature, whistleblower testimony, and exopolitical research — presented as claims, not verified facts. Fictional entries are drawn from television, film, literature, and gaming. Biology and Purpose reflect either eyewitness descriptions or canonical source material.
+      </p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="ufos-close-encounters.html">UFOs & Exopolitics</a>
+        <a href="science-fiction.html">Sci-Fi & Pop Culture</a>
+        <a href="ancient-astronaut.html">Ancient & Mythological</a>
+        <a href="compare.html">Compare</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
